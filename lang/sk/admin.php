@@ -93,7 +93,10 @@ return [
         'force_delete' => 'Vymazať natrvalo',
         'restore' => 'Obnoviť',
         'search' => 'Hľadať',
+        'new' => 'Nový',
         'saved' => 'Uložené',
+        'show' => 'Zobraziť',
+        'back' => 'Späť',
     ],
 
     'index' => [
