@@ -20,6 +20,12 @@ final readonly class ViteConfigEditor
 
     private const array CONFIG_KEY_ORDER = ['css', 'resolve', 'plugins', 'server'];
 
+    /**
+     * The characters trim() strips by default before PHP 8.6, which adds the form feed.
+     * Passed explicitly so trimming behaves the same on every PHP version.
+     */
+    private const string TRIMMED_CHARACTERS = " \n\r\t\v\0";
+
     public function installAdminUi(string $source, bool $isTypeScript = false): string
     {
         // Abort safely on the function-form `defineConfig(() => ({ ... }))`, which we cannot
@@ -62,7 +68,7 @@ final readonly class ViteConfigEditor
     {
         preg_match_all('/^import\s+.+;\s*$/m', $source, $matches);
 
-        return array_map(static fn (string $line) => rtrim($line), $matches[0]);
+        return array_map(static fn (string $line) => rtrim($line, self::TRIMMED_CHARACTERS), $matches[0]);
     }
 
     /**
@@ -100,14 +106,14 @@ final readonly class ViteConfigEditor
     {
         $result = [];
         foreach ($this->splitTopLevel($body, ',') as $entry) {
-            $entry = trim($entry);
+            $entry = trim($entry, self::TRIMMED_CHARACTERS);
             if ($entry === '') {
                 continue;
             }
 
             [$key, $value] = $this->parsePair($entry);
             if ($key !== '') {
-                $result[$key] = trim($value);
+                $result[$key] = trim($value, self::TRIMMED_CHARACTERS);
             }
         }
 
@@ -156,7 +162,7 @@ final readonly class ViteConfigEditor
             }
             if ($c === ':' && $depth === 0) {
                 return [
-                    $this->unquote(trim(substr($pair, 0, $i))),
+                    $this->unquote(trim(substr($pair, 0, $i), self::TRIMMED_CHARACTERS)),
                     substr($pair, $i + 1),
                 ];
             }
@@ -264,7 +270,7 @@ final readonly class ViteConfigEditor
             $current .= $c;
         }
 
-        if (trim($current) !== '') {
+        if (trim($current, self::TRIMMED_CHARACTERS) !== '') {
             $parts[] = $current;
         }
 
@@ -404,14 +410,14 @@ final readonly class ViteConfigEditor
      */
     private function parsePluginsArray(string $raw): array
     {
-        $raw = trim($raw);
+        $raw = trim($raw, self::TRIMMED_CHARACTERS);
         if (!str_starts_with($raw, '[') || !str_ends_with($raw, ']')) {
             return [];
         }
 
         $result = [];
         foreach ($this->splitTopLevel(substr($raw, 1, -1), ',') as $entry) {
-            $entry = trim($entry);
+            $entry = trim($entry, self::TRIMMED_CHARACTERS);
             if ($entry === '') {
                 continue;
             }
@@ -498,7 +504,7 @@ final readonly class ViteConfigEditor
             return $raw;
         }
 
-        $args = trim(substr($raw, $open + 1, $close - $open - 1));
+        $args = trim(substr($raw, $open + 1, $close - $open - 1), self::TRIMMED_CHARACTERS);
 
         $options = [];
         if ($args !== '') {
@@ -545,7 +551,7 @@ final readonly class ViteConfigEditor
             return $raw;
         }
 
-        $args = trim(substr($raw, $open + 1, $close - $open - 1));
+        $args = trim(substr($raw, $open + 1, $close - $open - 1), self::TRIMMED_CHARACTERS);
         if ($args !== '' && (!str_starts_with($args, '{') || !str_ends_with($args, '}'))) {
             return $raw;
         }
@@ -579,12 +585,12 @@ final readonly class ViteConfigEditor
 
     private function appendToArrayLiteral(string $arrayLiteral, string $item): string
     {
-        $arrayLiteral = trim($arrayLiteral);
+        $arrayLiteral = trim($arrayLiteral, self::TRIMMED_CHARACTERS);
         if (!str_starts_with($arrayLiteral, '[') || !str_ends_with($arrayLiteral, ']')) {
             return $arrayLiteral;
         }
 
-        $inner = trim(substr($arrayLiteral, 1, -1));
+        $inner = trim(substr($arrayLiteral, 1, -1), self::TRIMMED_CHARACTERS);
         if ($inner === '') {
             return '[' . $item . ']';
         }
