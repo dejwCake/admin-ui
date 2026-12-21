@@ -42,13 +42,12 @@ final class PackageJsonEditorTest extends TestCase
                 "publish:craftable-components": "craftable-publish-components"
             },
             "devDependencies": {
-                "@dejwcake/craftable": "^2.6.0",
+                "@dejwcake/craftable": "^2.7.0",
                 "@kyvg/vue3-notification": "^3.4.2",
                 "@tailwindcss/vite": "^4.2.4",
                 "@vee-validate/i18n": "^4.15.1",
                 "@vee-validate/rules": "^4.15.1",
                 "@vitejs/plugin-vue": "^6.0.0",
-                "@vuepic/vue-datepicker": "^12.1.0",
                 "axios": "^1.15.2",
                 "concurrently": "^9.0.1",
                 "laravel-vite-plugin": "^3.0.1",
@@ -181,7 +180,6 @@ final class PackageJsonEditorTest extends TestCase
                 '@vee-validate/i18n',
                 '@vee-validate/rules',
                 '@vitejs/plugin-vue',
-                '@vuepic/vue-datepicker',
                 'axios',
                 'concurrently',
                 'laravel-vite-plugin',

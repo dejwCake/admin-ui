@@ -42,6 +42,24 @@ import PasskeySettings from '@craftable/account/PasskeySettings.vue';
 app.component('PasskeySettings', PasskeySettings);
 ```
 
+### The date picker stays inside `@dejwcake/craftable`
+
+`@dejwcake/craftable` 2.7.0 imports the `@vuepic/vue-datepicker` stylesheet in its own date pickers,
+so the project no longer needs the picker. The `admin.js` stub drops its import, the stylesheet
+import and the unused `Datetime` component, and `admin-ui:install` no longer adds
+`@vuepic/vue-datepicker` to `package.json` (it raises `@dejwcake/craftable` to `^2.7.0`).
+
+An existing project keeps working without a change. To clean up, raise `@dejwcake/craftable` to
+`^2.7.0`, remove these lines from `resources/js/admin/admin.js` and `@vuepic/vue-datepicker` from
+`package.json`, unless the project uses the picker in its own components:
+
+```js
+import { VueDatePicker } from '@vuepic/vue-datepicker';
+import '@vuepic/vue-datepicker/dist/main.css';
+
+app.component('Datetime', VueDatePicker);
+```
+
 ## 2.6.0: Strict package managers (pnpm)
 
 ### Directly imported frontend packages in package.json

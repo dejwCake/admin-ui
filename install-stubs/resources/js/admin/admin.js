@@ -7,8 +7,6 @@ import MediaUpload from '@craftable/components/form/MediaUpload.vue';
 import TranslationListing from '@craftable/translation/TranslationListing.vue';
 import Notifications from '@kyvg/vue3-notification';
 import Multiselect from 'vue-multiselect';
-import { VueDatePicker } from '@vuepic/vue-datepicker';
-import '@vuepic/vue-datepicker/dist/main.css';
 
 import LoginForm from '@craftable/auth/LoginForm.vue';
 import ForgotPasswordForm from '@craftable/auth/ForgotPasswordForm.vue';
@@ -32,7 +30,6 @@ const app = createApp({
 
 app.use(Notifications);
 app.component('Multiselect', Multiselect);
-app.component('Datetime', VueDatePicker);
 app.component('MediaUpload', MediaUpload);
 
 app.component('ActivationError', ActivationError);
